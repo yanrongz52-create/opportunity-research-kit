@@ -1,0 +1,89 @@
+name: CI
+
+# Run on every push and PR. Standard-library only — no pip install in any step.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline-and-tests:
+    name: Pipeline + Tests (Python ${{ matrix.python-version }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Show environment
+        run: |
+          python --version
+          python -c "import sys; print(sys.executable)"
+
+      - name: Run toy pipeline (standard library only, no network)
+        run: python -m src.replay.run_toy_pipeline --quiet
+
+      - name: Run unit tests (unittest, no third-party deps)
+        run: python -m unittest discover tests -v
+
+  secret-scan:
+    name: Secret scan (no third-party deps)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository secret scan
+        run: python scripts/secret_scan.py
+
+  hygiene:
+    name: Hygiene (no caches / no generated artifacts committed)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Forbid __pycache__ / *.pyc in tracked files
+        shell: bash
+        run: |
+          set -e
+          bad=$(find . \( -name '__pycache__' -o -name '*.pyc' \) -print)
+          if [ -n "$bad" ]; then
+            echo "ERROR: cache files present in tracked tree:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: no __pycache__ / *.pyc in tracked tree"
+
+      - name: Forbid pipeline output / tmp directories
+        shell: bash
+        run: |
+          set -e
+          out_files=$(find examples/output -type f 2>/dev/null || true)
+          tmp_dirs=$(find tests/tmp -mindepth 1 -type d 2>/dev/null || true)
+          if [ -n "$out_files" ] || [ -n "$tmp_dirs" ]; then
+            echo "ERROR: generated artifacts present:"
+            echo "$out_files"
+            echo "$tmp_dirs"
+            exit 1
+          fi
+          echo "OK: examples/output and tests/tmp are clean"

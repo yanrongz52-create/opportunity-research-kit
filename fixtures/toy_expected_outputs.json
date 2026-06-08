@@ -1,0 +1,52 @@
+{
+  "_note": "Stable counts the toy pipeline should reproduce. Used by tests/test_pipeline_e2e.py to detect regressions.",
+  "fixture": "fixtures/toy_raw_posts.jsonl",
+  "expected_counts": {
+    "raw_posts": 67,
+    "quality_candidates": 55,
+    "intent_candidates": 55,
+    "actionable_intent_candidates": 50,
+    "opportunity_clusters": 30,
+    "trend_metrics": 30
+  },
+  "expected_invariants_all_pass": true,
+  "expected_intent_distribution": {
+    "pain": 16,
+    "willingness_to_pay": 4,
+    "none": 5,
+    "comparison": 15,
+    "need": 11,
+    "workaround": 4
+  },
+  "expected_by_route_intent": {
+    "user_pain": {
+      "pain": 16,
+      "willingness_to_pay": 4,
+      "none": 5,
+      "comparison": 6,
+      "need": 11,
+      "workaround": 4
+    },
+    "product_signal": {
+      "comparison": 9
+    }
+  },
+  "expected_clustering_stats": {
+    "n_clusters": 30,
+    "total_members": 50,
+    "avg_members": 1.67,
+    "max_members": 4,
+    "min_members": 1,
+    "n_multi_platform_clusters": 5
+  },
+  "expected_trend_stats": {
+    "n": 30,
+    "growth_flag_distribution": {
+      "rising": 0,
+      "flat": 10,
+      "spiking": 1,
+      "single_day": 19
+    },
+    "max_day_count_observed": 2
+  }
+}

@@ -1,0 +1,68 @@
+# Secrets — never commit
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Test / coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Pipeline run artifacts (regenerated on every run)
+examples/output/
+
+# Node (in case any helper script is added later)
+node_modules/
+.next/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Backup / scratch
+*.bak
+*.tmp
+*.log
+*.dump
+*.sql.gz
+*.snapshot
+*.snap
+*.sqlite
+*.sqlite3
+*.db
+
+# Real data — NEVER commit
+real_*.json
+real_*.jsonl
+real_*.csv
+production_*.json
+*_production.*
+
+# IDE
+.history/
+
+# Local test workspace
+tests/tmp/

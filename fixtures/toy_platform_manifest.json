@@ -1,0 +1,47 @@
+{
+  "manifest_version": "v1-toy",
+  "generated_at": "2026-06-04T00:00:00Z",
+  "notes": [
+    "Fully fictional. Every post_id, external_id, repo, author_hash, and platform_name in the fixture is invented for demo purposes.",
+    "Platform names are deliberately opaque ('forum_a', 'code_a', 'app_a', 'signal_a') to avoid referencing any real platform.",
+    "Do NOT replace these fixtures with scraped real data without first reviewing docs/06-safety-and-redaction.md."
+  ],
+  "platforms": [
+    {
+      "platform_name": "forum_a",
+      "platform_kind": "forum",
+      "window_start": "2026-05-01T00:00:00Z",
+      "window_end": "2026-05-14T00:00:00Z",
+      "expected_route": "user_pain",
+      "description": "Generic forum discussion (toy). English + Chinese mixed.",
+      "notes": ["May contain short noise (+1, 还行), ads, bot replies."]
+    },
+    {
+      "platform_name": "code_a",
+      "platform_kind": "code_issue",
+      "window_start": "2026-05-01T00:00:00Z",
+      "window_end": "2026-05-14T00:00:00Z",
+      "expected_route": "user_pain",
+      "description": "Generic code-hosting issue tracker (toy). Repo-aware identity required.",
+      "notes": ["Same issue number can repeat across different repos — repo must be in content_hash."]
+    },
+    {
+      "platform_name": "app_a",
+      "platform_kind": "app_review",
+      "window_start": "2026-05-01T00:00:00Z",
+      "window_end": "2026-05-14T00:00:00Z",
+      "expected_route": "user_pain",
+      "description": "Generic mobile app store review feed (toy).",
+      "notes": ["Often very short reviews + ads + multilingual."]
+    },
+    {
+      "platform_name": "signal_a",
+      "platform_kind": "product_signal",
+      "window_start": "2026-05-01T00:00:00Z",
+      "window_end": "2026-05-14T00:00:00Z",
+      "expected_route": "product_signal",
+      "description": "Generic product-launch / signal feed (toy).",
+      "notes": ["MUST be routed to product_signal; the intent gate must not assign user-pain labels to these posts."]
+    }
+  ]
+}
